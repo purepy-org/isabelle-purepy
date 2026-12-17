@@ -88,9 +88,8 @@ After changing dependencies or metadata in `pyproject.toml`, run `uv lock` and c
 
 ## Release workflow
 
-Set the version in `pyproject.toml` to the version of the pinned `purepy-conformance` release. For a further
-release against the same `purepy-conformance` release, use a post-release suffix, as in 0.27.12.post1. After
-merging, run the `Release` GitHub Action manually.
+Set the version in `pyproject.toml` to the version of the pinned `purepy-conformance` release. After merging,
+run the `Release` GitHub Action manually.
 
 ## Theories
 

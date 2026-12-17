@@ -24,10 +24,10 @@ jobs:
         run: |
           VERSION="$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml)"
           SPEC="$(sed -n 's|.*/purepy_conformance-\([0-9.]*\)-py3-none-any\.whl.*|\1|p' pyproject.toml)"
-          case "$VERSION" in
-            "$SPEC" | "$SPEC".post*) ;;
-            *) echo "version $VERSION is not that of purepy-conformance $SPEC"; exit 1 ;;
-          esac
+          if [ "$VERSION" != "$SPEC" ]; then
+            echo "version $VERSION is not that of purepy-conformance $SPEC"
+            exit 1
+          fi
           if git ls-remote --exit-code --tags origin "v$VERSION" >/dev/null; then
             echo "tag v$VERSION exists"
             exit 1
